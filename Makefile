@@ -2,7 +2,8 @@ CC     = cc
 NAME   = libftprintf.a
 
 SRCS   = ft_printf.c \
-         utils.c
+			utils.c \
+			hex.c \
 
 OBJS   = $(SRCS:.c=.o)
 CFLAGS = -Wall -Wextra -Werror -g
@@ -16,7 +17,7 @@ $(NAME): $(OBJS) ft_printf.h
 	$(CC) $(FLAGS) -c $< -o $@
 
 run: $(NAME)
-	gcc $(FLAGS) -g main.c -L. -lftprintf -o test
+	$(CC) $(FLAGS) -g main.c -L. -lftprintf -o test
 
 clean:
 	rm -rf $(OBJS)

@@ -6,7 +6,7 @@ int	find_format(const char *str)
 	char	*check;
 	char	*found;
 
-	check = "csdiu%";
+	check = "cspdiuxX%";
 	if (*str == '%')
 	{
 		found = ft_strchr(check, *(str + 1));
@@ -19,6 +19,7 @@ int	find_format(const char *str)
 int	put_format(char	format, va_list ap)
 {
 	int	len;
+
 	len = 0;
 	if (format == 'c')
 		len += ft_putchar(va_arg(ap, int));
@@ -28,6 +29,10 @@ int	put_format(char	format, va_list ap)
 		len += ft_putnbr(va_arg(ap, int));
 	if (format == 'u')
 		len += ft_putunbr(va_arg(ap, unsigned int));
+	if (format == 'x' || format == 'X')
+		len += ft_puthex(va_arg(ap, unsigned int), format);
+	if (format == 'p')
+		len += ft_putaddr(va_arg(ap, void *));
 	if (format == '%')
 		len += ft_putchar('%');
 	return (len);
