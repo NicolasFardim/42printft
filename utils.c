@@ -6,7 +6,7 @@
 /*   By: nicolas <nicolas@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/28 19:50:08 by nicolas           #+#    #+#             */
-/*   Updated: 2026/05/02 16:11:47 by nicolas          ###   ########.fr       */
+/*   Updated: 2026/05/03 15:09:26 by nicolas          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 int	ft_putchar(char c)
 {
-	return(write(1, &c, 1));
+	return (write(1, &c, 1));
 }
 
 int	ft_putstr(char *s)
@@ -22,7 +22,7 @@ int	ft_putstr(char *s)
 	int	len;
 
 	if (!s)
-		return(ft_putstr("(null)"));
+		return (ft_putstr("(null)"));
 	len = 0;
 	while (s[len])
 	{
@@ -62,9 +62,9 @@ int	ft_putnbr(int n)
 
 int	ft_putunbr(unsigned int n)
 {
-	unsigned long number;
-	int		len;
-	int		div;
+	unsigned long	number;
+	int				len;
+	int				div;
 
 	number = n;
 	div = 1;

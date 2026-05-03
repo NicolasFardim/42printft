@@ -16,9 +16,6 @@ $(NAME): $(OBJS) ft_printf.h
 %.o: %.c
 	$(CC) $(FLAGS) -c $< -o $@
 
-run: $(NAME)
-	$(CC) $(FLAGS) -g main.c -L. -lftprintf -o test
-
 clean:
 	rm -rf $(OBJS)
 	rm -rf test
@@ -28,4 +25,4 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all clean fclean re run
+.PHONY: all clean fclean re

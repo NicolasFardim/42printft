@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   hex.c                                              :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: nicolas <nicolas@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/05/03 15:04:52 by nicolas           #+#    #+#             */
+/*   Updated: 2026/05/03 15:10:08 by nicolas          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "ft_printf.h"
 
 int	ft_puthex(unsigned int n, char hexcase)
@@ -6,11 +18,10 @@ int	ft_puthex(unsigned int n, char hexcase)
 	unsigned int	div;
 	int				len;
 
-
 	if (hexcase == 'x')
 		hex = "0123456789abcdef";
 	else if (hexcase == 'X')
-		hex = "0123456789ABCEDF";
+		hex = "0123456789ABCDEF";
 	else
 		return (0);
 	len = 1;
@@ -28,26 +39,27 @@ int	ft_puthex(unsigned int n, char hexcase)
 	return (len);
 }
 
-int		ft_putaddr(void *ptr)
+int	ft_putaddr(void *ptr)
 {
 	char			*hex;
 	unsigned long	div;
+	unsigned long	address;
 	int				len;
 
 	if (!ptr)
 		return (ft_putstr("(nil)"));
-	len = 1;
+	len = ft_putstr("0x") + 1;
 	hex = "0123456789abcdef";
 	div = 1;
-	len +=ft_putstr("0x");
-	while ((unsigned long)ptr / div > 15)
+	address = (unsigned long)ptr;
+	while (address / div > 15)
 	{
 		div *= 16;
 		len++;
 	}
 	while (div > 0)
 	{
-		ft_putchar(hex[((unsigned long)ptr / div) % 16]);
+		ft_putchar(hex[(address / div) % 16]);
 		div /= 16;
 	}
 	return (len);

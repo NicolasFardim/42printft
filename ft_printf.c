@@ -1,5 +1,16 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_printf.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: nicolas <nicolas@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/05/03 15:05:13 by nicolas           #+#    #+#             */
+/*   Updated: 2026/05/03 15:06:36 by nicolas          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "ft_printf.h"
-#include <stdio.h>
 
 int	find_format(const char *str)
 {
@@ -11,12 +22,12 @@ int	find_format(const char *str)
 	{
 		found = ft_strchr(check, *(str + 1));
 		if (found)
-			return(*found);
+			return (*found);
 	}
 	return (0);
 }
 
-int	put_format(char	format, va_list ap)
+int	put_format(char format, va_list ap)
 {
 	int	len;
 
@@ -47,7 +58,7 @@ int	ft_printf(const char *str, ...)
 	len = 0;
 	format = 0;
 	va_start(ap, str);
-	while(*str)
+	while (*str)
 	{
 		format = find_format(str);
 		if (format)
